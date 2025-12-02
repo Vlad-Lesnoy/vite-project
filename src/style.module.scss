@@ -1,0 +1,108 @@
+$accent: #4caf50;
+$error: #e53935;
+$text: #1f2937;
+$muted: #6b7280;
+$bg: #f9fafb;
+$card: #ffffff;
+$radius: 12px;
+
+@mixin shadow {
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.container {
+  background: $bg;
+  padding: 20px;
+  margin: 30px auto;
+  max-width: 600px;
+  border-radius: $radius;
+}
+
+.title {
+  font-size: 1.4rem;
+  margin-bottom: 16px;
+  color: $text;
+  text-align: center;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.item {
+  background: $card;
+  padding: 10px 14px;
+  border-radius: $radius;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: 0.2s ease;
+  @include shadow;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  &.completed {
+    .text {
+      text-decoration: line-through;
+      color: $muted;
+    }
+  }
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.checkbox {
+  accent-color: $accent;
+  cursor: pointer;
+  width: 18px;
+  height: 18px;
+}
+
+.text {
+  color: $text;
+  font-size: 1rem;
+  flex: 1;
+}
+
+.badge {
+  font-size: 0.8rem;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: #e5e7eb;
+  color: $muted;
+
+  &.done {
+    background: lighten($accent, 30%);
+    color: $accent;
+  }
+}
+
+.info {
+  text-align: center;
+  color: $muted;
+}
+
+.error {
+  text-align: center;
+  color: $error;
+}
+
+.section {
+  margin-bottom: 20px;
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  color: $accent;
+}
